@@ -1,0 +1,46 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3DPlex - 3D Printing Services</title>
+    <link rel="stylesheet" href="assets/css/quick-fix.css">
+    <script>
+        // Smart redirect that works with both Python server and Live Server
+        function smartRedirect() {
+            const currentUrl = window.location.href;
+            console.log('Current URL:', currentUrl);
+            
+            // Check if using Live Server
+            if (currentUrl.includes(':5500')) {
+                // For Live Server, redirect to the homepage
+                window.location.href = 'pages/home.html';
+            } else {
+                // For Python server or other servers
+                window.location.href = 'pages/home.html';
+            }
+        }
+        
+        // Redirect after 1 second
+        setTimeout(smartRedirect, 1000);
+    </script>
+</head>
+<body>
+    <div style="text-align: center; padding: 50px; font-family: Arial, sans-serif;">
+        <div style="color: #0066cc; font-size: 48px; font-weight: bold; margin-bottom: 20px;">3DPlex</div>
+        <div style="color: #666; font-size: 18px; margin-bottom: 30px;">3D Printing Services</div>
+        <div style="margin: 20px 0;">
+            <div style="display: inline-block; width: 40px; height: 40px; border: 4px solid #f3f3f3; border-top: 4px solid #0066cc; border-radius: 50%; animation: spin 1s linear infinite;"></div>
+        </div>
+        <p style="color: #888; font-size: 16px;">Loading your 3D printing experience...</p>
+        <p style="color: #888; font-size: 14px;">If you are not redirected automatically, <a href="pages/home.html" style="color: #0066cc; text-decoration: none;">click here</a>.</p>
+    </div>
+    
+    <style>
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</body>
+</html>

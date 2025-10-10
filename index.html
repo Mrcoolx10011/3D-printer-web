@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Printer Control Panel</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🖨️ 3D Printer Control Panel</h1>
+            <div class="status-indicator" id="connectionStatus">
+                <span class="status-dot"></span>
+                <span class="status-text">Disconnected</span>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- Left Panel: Printer Status -->
+            <div class="panel status-panel">
+                <h2>Printer Status</h2>
+                <div class="status-grid">
+                    <div class="status-item">
+                        <label>State:</label>
+                        <span id="printerState" class="value">Idle</span>
+                    </div>
+                    <div class="status-item">
+                        <label>Progress:</label>
+                        <span id="printProgress" class="value">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+
+                <h3>Temperature</h3>
+                <div class="temp-grid">
+                    <div class="temp-item">
+                        <label>Hotend:</label>
+                        <span id="hotendTemp" class="temp-value">0°C / 0°C</span>
+                        <div class="temp-bar">
+                            <div class="temp-fill" id="hotendFill"></div>
+                        </div>
+                    </div>
+                    <div class="temp-item">
+                        <label>Bed:</label>
+                        <span id="bedTemp" class="temp-value">0°C / 0°C</span>
+                        <div class="temp-bar">
+                            <div class="temp-fill" id="bedFill"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>Position</h3>
+                <div class="position-grid">
+                    <div class="position-item">
+                        <label>X:</label>
+                        <span id="posX" class="value">0.0 mm</span>
+                    </div>
+                    <div class="position-item">
+                        <label>Y:</label>
+                        <span id="posY" class="value">0.0 mm</span>
+                    </div>
+                    <div class="position-item">
+                        <label>Z:</label>
+                        <span id="posZ" class="value">0.0 mm</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Middle Panel: Control -->
+            <div class="panel control-panel">
+                <h2>Print Control</h2>
+                <div class="file-upload">
+                    <label for="fileInput" class="upload-label">
+                        📁 Select G-code File
+                    </label>
+                    <input type="file" id="fileInput" accept=".gcode,.g">
+                    <div id="fileName" class="file-name">No file selected</div>
+                </div>
+
+                <div class="control-buttons">
+                    <button class="btn btn-primary" id="startBtn" disabled>
+                        ▶️ Start Print
+                    </button>
+                    <button class="btn btn-warning" id="pauseBtn" disabled>
+                        ⏸️ Pause
+                    </button>
+                    <button class="btn btn-danger" id="stopBtn" disabled>
+                        ⏹️ Stop
+                    </button>
+                </div>
+
+                <h3>Manual Control</h3>
+                <div class="manual-control">
+                    <div class="axis-control">
+                        <h4>XY Movement</h4>
+                        <div class="xy-grid">
+                            <button class="move-btn" data-axis="y" data-distance="10">↑</button>
+                            <button class="move-btn" data-axis="x" data-distance="-10">←</button>
+                            <button class="move-btn home-btn" id="homeXY">⌂</button>
+                            <button class="move-btn" data-axis="x" data-distance="10">→</button>
+                            <button class="move-btn" data-axis="y" data-distance="-10">↓</button>
+                        </div>
+                    </div>
+                    
+                    <div class="axis-control">
+                        <h4>Z Movement</h4>
+                        <div class="z-control">
+                            <button class="move-btn" data-axis="z" data-distance="10">↑</button>
+                            <button class="move-btn home-btn" id="homeZ">⌂</button>
+                            <button class="move-btn" data-axis="z" data-distance="-10">↓</button>
+                        </div>
+                    </div>
+                    
+                    <div class="step-size">
+                        <label>Step Size:</label>
+                        <select id="stepSize">
+                            <option value="0.1">0.1 mm</option>
+                            <option value="1">1 mm</option>
+                            <option value="10" selected>10 mm</option>
+                            <option value="100">100 mm</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel: Temperature & Settings -->
+            <div class="panel settings-panel">
+                <h2>Temperature Control</h2>
+                <div class="temp-control">
+                    <div class="temp-input-group">
+                        <label for="hotendTarget">Hotend Target:</label>
+                        <input type="number" id="hotendTarget" value="200" min="0" max="300">
+                        <span>°C</span>
+                        <button class="btn btn-small" id="setHotend">Set</button>
+                    </div>
+                    <div class="temp-input-group">
+                        <label for="bedTarget">Bed Target:</label>
+                        <input type="number" id="bedTarget" value="60" min="0" max="120">
+                        <span>°C</span>
+                        <button class="btn btn-small" id="setBed">Set</button>
+                    </div>
+                    <button class="btn btn-secondary" id="cooldownBtn">❄️ Cooldown</button>
+                </div>
+
+                <h2>Settings</h2>
+                <div class="settings">
+                    <div class="setting-item">
+                        <label for="printerPort">Port:</label>
+                        <input type="text" id="printerPort" value="/dev/ttyUSB0">
+                    </div>
+                    <div class="setting-item">
+                        <label for="baudRate">Baud Rate:</label>
+                        <select id="baudRate">
+                            <option value="9600">9600</option>
+                            <option value="115200" selected>115200</option>
+                            <option value="250000">250000</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-success" id="connectBtn">🔌 Connect</button>
+                    <button class="btn btn-danger" id="disconnectBtn" disabled>🔌 Disconnect</button>
+                </div>
+
+                <h2>Console</h2>
+                <div class="console" id="console">
+                    <div class="console-line">System ready...</div>
+                </div>
+                <div class="console-input">
+                    <input type="text" id="consoleInput" placeholder="Enter G-code command...">
+                    <button class="btn btn-small" id="sendCommand">Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
